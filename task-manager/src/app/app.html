@@ -1,0 +1,17 @@
+<div class="app-layout">
+  <nav class="app-nav">
+    <a routerLink="/tasks" class="nav-brand">Task Manager</a>
+    <div class="nav-links">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/tasks">Tasks</a>
+        <span class="nav-user">{{ auth.username() }}</span>
+        <button type="button" class="btn btn-nav" (click)="logout()">Sign out</button>
+      } @else {
+        <a routerLink="/login">Sign in</a>
+      }
+    </div>
+  </nav>
+  <main class="app-main">
+    <router-outlet />
+  </main>
+</div>

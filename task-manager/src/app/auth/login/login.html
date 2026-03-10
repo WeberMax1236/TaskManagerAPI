@@ -1,0 +1,43 @@
+<div class="login-card">
+  <h1>Sign in</h1>
+  <p class="subtitle">Task Manager API</p>
+
+  @if (errorMessage) {
+    <div class="error-message" role="alert">{{ errorMessage }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()" class="login-form">
+    <label for="username">Username</label>
+    <input
+      id="username"
+      type="text"
+      [(ngModel)]="username"
+      name="username"
+      autocomplete="username"
+      placeholder="e.g. admin"
+      [disabled]="loading"
+    />
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      [(ngModel)]="password"
+      name="password"
+      autocomplete="current-password"
+      placeholder="••••••••"
+      [disabled]="loading"
+    />
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading">
+      @if (loading) {
+        <span class="spinner"></span>
+        Signing in…
+      } @else {
+        Sign in
+      }
+    </button>
+  </form>
+
+  <p class="hint">Demo: username <strong>admin</strong>, password <strong>Admin@123</strong> (include the @)</p>
+</div>

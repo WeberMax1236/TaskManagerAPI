@@ -1,0 +1,41 @@
+<div class="task-list-page">
+  <header class="page-header">
+    <h1>Tasks</h1>
+    <a routerLink="/tasks/new" class="btn btn-primary">Add task</a>
+  </header>
+
+  @if (errorMessage) {
+    <div class="error-message" role="alert">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading tasks…</p>
+    </div>
+  } @else if (tasks.length === 0) {
+    <div class="empty-state">
+      <p>No tasks yet.</p>
+      <a routerLink="/tasks/new" class="btn btn-secondary">Create your first task</a>
+    </div>
+  } @else {
+    <ul class="task-list">
+      @for (task of tasks; track task.id) {
+        <li class="task-item" [class.completed]="task.isCompleted">
+          <div class="task-main">
+            <a [routerLink]="['/tasks/edit', task.id]" class="task-title">{{ task.title }}</a>
+            @if (task.description) {
+              <p class="task-description">{{ task.description }}</p>
+            }
+          </div>
+          <div class="task-actions">
+            <span class="task-status">{{ task.isCompleted ? 'Done' : 'To do' }}</span>
+            <button type="button" class="btn btn-icon btn-danger" (click)="deleteTask(task, $event)" title="Delete">
+              Delete
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
